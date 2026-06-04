@@ -1,6 +1,6 @@
 from pydantic_evals import Case
 
-from prompt import prompt
+from evals.common.prompt import prompt
 
 cases = [
     Case(
