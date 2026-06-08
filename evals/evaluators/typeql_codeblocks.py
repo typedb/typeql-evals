@@ -10,7 +10,7 @@ class AllTypeQLCodeblocksValid(Evaluator[str, list[str]]):
     async def evaluate(self, ctx: EvaluatorContext[str, list[str]]) -> dict[str, bool | float | str]:
         blocks = ctx.output
         if not blocks:
-            return {"all_valid": False, "block_count": 0.0, "valid_fraction": 0.0}
+            return {"all_valid": False, "valid": 0.0, "invalid": 0.0}
 
         failures: list[tuple[int, str]] = []
         for i, block in enumerate(blocks):
@@ -25,8 +25,8 @@ class AllTypeQLCodeblocksValid(Evaluator[str, list[str]]):
 
         out: dict[str, bool | float | str] = {
             "all_valid": len(failures) == 0,
-            "block_count": float(len(blocks)),
-            "valid_fraction": (len(blocks) - len(failures)) / len(blocks),
+            "valid": float(len(blocks) - len(failures)),
+            "invalid": float(len(failures)),
         }
         if failures:
             i, msg = failures[0]
